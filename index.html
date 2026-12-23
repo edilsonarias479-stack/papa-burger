@@ -863,6 +863,107 @@ route();
 }
 </style>
 <div id="cartBar"><button type="button" id="cbOpen" aria-label="Ver y editar mi pedido"><span id="cbN">0 productos</span><b id="cbT">$0</b><span class="go">VER</span></button><a id="barPay" href="https://wa.me/573128973482" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-2.6-.8-4.6-2.9-5.8-5-.6-1-.7-2-.2-2.8.3-.5.7-.8 1.1-.8h.4c.3 0 .5 0 .7.6l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4 0 .7.8 1.3 1.8 2.2 3.1 2.8.3.1.5.1.7-.1l.7-.8c.2-.3.4-.3.7-.2l1.9.9c.3.2.5.2.5.4s0 .9-.1 1.4z"/></svg><span class="l">PAGAR POR WHATSAPP</span><span class="s">PAGAR</span></a></div>
+<!-- ============ VER PRODUCTO ============ -->
+<style>
+.card{position:relative}
+.see{position:absolute;inset:0;z-index:1;width:100%;border:0;background:none;padding:0;cursor:pointer;border-radius:inherit}
+.see span{position:absolute;top:14px;right:14px;padding:8px 14px 7px;border-radius:999px;background:var(--mus);color:#2a1410;border:2px solid #8f0c14;font:700 12px/1 Jost,sans-serif;letter-spacing:.14em;transition:transform .2s}
+#g-papas .see span{top:6px;right:4px}
+.see:hover span{transform:scale(1.08) rotate(-3deg)}
+.see:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.card .buy{position:relative;z-index:2}
+.top{position:relative;cursor:pointer}
+.top .see{border-radius:14px}
+.top .add{position:relative;z-index:2}
+.top:hover{border-color:var(--mus)}
+.top:hover img{transform:scale(1.12) rotate(-3deg)}
+.top img{transition:transform .25s}
+#prod{color-scheme:dark;width:min(1000px,calc(100vw - 48px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1.5px solid rgba(246,238,220,.14);border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:auto}
+#prod::backdrop{background:rgba(6,5,3,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:has(#prod[open]){overflow:hidden}
+.pd-w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;min-height:min(540px,calc(100dvh - 36px))}
+.pd-x{position:absolute;top:14px;right:14px;z-index:3;background:rgba(246,238,220,.1);color:var(--ink)}
+.pd-x:hover{background:var(--mus);color:var(--dk)}
+.pd-m{position:relative;display:grid;place-items:center;padding:28px 12px 28px 28px;min-width:0;isolation:isolate}
+.pd-m::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 46% at 50% 54%,rgba(255,160,40,.24),rgba(17,14,9,0) 100%)}
+.pd-m.op::before{display:none}
+.pd-m img{display:block;width:100%;height:min(470px,62dvh);object-fit:contain;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
+.pd-m.op img{filter:none;height:auto;aspect-ratio:1.6}
+.pd-m.tp img{max-width:390px}
+.pd-i{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:58px 40px 40px 16px;min-width:0}
+.pd-k{margin:0;font:600 13px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,238,220,.6)}
+.pd-f{margin:0 0 8px;font:400 clamp(34px,4.2vw,54px)/1.14 "Kaushan Script",cursive;color:var(--mus);text-shadow:0 4px 0 #8f0c14;transform:rotate(-2.5deg);transform-origin:left center;text-wrap:balance}
+#pdN{margin:0;font:400 clamp(28px,3vw,38px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.pd-d{margin:0;font-size:16.5px;line-height:1.55;color:rgba(246,238,220,.78);max-width:40ch}
+.pd-d:empty{display:none}
+.pd-buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+#prod .price{margin:0}
+#prod .add .a1{height:56px;padding:0 30px;background:var(--mus);color:var(--dk);font-size:14px;font-weight:700}
+#prod .add .a1:hover{background:#ffd451}
+#prod .add .st{background:none;border-color:var(--mus);color:var(--mus);width:50px;height:50px}
+#prod .add .st.p{background:var(--mus);color:var(--dk)}
+#prod .add output{color:#fff;font-size:28px;min-width:34px}
+.pd-go{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;border:0;background:#25D366;color:#06301a;font:700 12.5px/1 Jost,sans-serif;letter-spacing:.12em;cursor:pointer}
+.pd-go[hidden]{display:none}
+#prod[open] .pd-m img{animation:pdIn .55s cubic-bezier(.2,.8,.2,1) both}
+#prod[open] .pd-f{animation:pdSt .5s .18s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pdIn{from{opacity:0;transform:translateY(34px) scale(.86)}}
+@keyframes pdSt{from{opacity:0;transform:rotate(-9deg) scale(1.45)}}
+@media (prefers-reduced-motion:reduce){#prod[open] .pd-m img,#prod[open] .pd-f{animation:none}}
+@media (max-width:820px){
+  #prod{width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+  .pd-w{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:100%}
+  .pd-m{padding:66px 14px 4px}
+  .pd-m img{height:min(380px,40dvh)}
+  .pd-m.tp img{max-width:300px;margin:0 auto}
+  .pd-i{align-items:center;text-align:center;gap:12px;padding:12px 22px 34px}
+  .pd-f{font-size:clamp(34px,10.4vw,48px);transform-origin:center;margin-bottom:6px}
+  #pdN{font-size:28px}
+  .pd-d{font-size:15px;line-height:1.5}
+  .pd-buy{justify-content:center}
+  .see span{top:10px;right:10px;font-size:11px;padding:7px 11px 6px}
+}
+@media (max-width:820px) and (max-height:720px){
+  .pd-m{padding-top:58px}
+  .pd-m img{height:min(380px,31dvh)}
+  .pd-i{gap:9px;padding-top:6px;padding-bottom:22px}
+  .pd-f{font-size:clamp(30px,8.6vw,40px)}
+  #pdN{font-size:25px}
+  .pd-buy{margin-top:2px}
+}
+@media (max-width:820px){.pd-x{position:fixed}}
+@media (max-height:500px) and (min-width:600px){
+  #prod{width:calc(100vw - 24px);height:auto;max-height:calc(100dvh - 12px);margin:auto;border:1.5px solid rgba(246,238,220,.14);border-radius:20px}
+  .pd-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;min-height:0}
+  .pd-x{position:absolute;top:8px;right:8px;width:38px;height:38px}
+  .pd-m{padding:10px}
+  .pd-m img{height:min(300px,76dvh)}
+  .pd-m.tp img{max-width:100%}
+  .pd-i{align-items:flex-start;text-align:left;gap:7px;padding:14px 50px 14px 6px}
+  .pd-f{font-size:27px;margin-bottom:2px;transform-origin:left center}
+  #pdN{font-size:22px}
+  .pd-d{font-size:12.5px;line-height:1.4}
+  .pd-buy{justify-content:flex-start;gap:12px;margin-top:0}
+  #prod .price{font-size:22px;padding:7px 12px 6px}
+  #prod .add .a1{height:42px;padding:0 20px}
+  #prod .add .st{width:40px;height:40px}
+  .pd-go{height:36px}
+}
+</style>
+<dialog id="prod" data-lenis-prevent aria-labelledby="pdN">
+  <div class="pd-w">
+    <button type="button" class="x pd-x" aria-label="Cerrar">×</button>
+    <div class="pd-m" id="pdM"><img id="pdImg" alt=""></div>
+    <div class="pd-i">
+      <p class="pd-k" id="pdK"></p>
+      <p class="pd-f" id="pdF"></p>
+      <h2 id="pdN"></h2>
+      <p class="pd-d" id="pdD"></p>
+      <div class="pd-buy"><span class="price" id="pdP"></span><div class="add"></div></div>
+      <button type="button" class="pd-go" id="pdGo" hidden>VER MI PEDIDO →</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="cart" data-lenis-prevent aria-labelledby="cartT">
   <form method="dialog" id="cartF" novalidate>
     <header><h2 id="cartT">Tu pedido</h2><button class="x" value="x" aria-label="Cerrar">×</button></header>
@@ -927,6 +1028,7 @@ function update(){
   $("#cartBar").classList.toggle("on",c>0);
   $("#cartTot").textContent=money(t);
   if($("#cart").open)list();
+  const pa=$("#prod .add");if(pa.dataset.id){paintAdd(pa);$("#pdGo").hidden=!c}
   link();save();
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".add [data-d]");if(!b)return;
@@ -943,6 +1045,38 @@ function openCart(){list();paintOpen();$("#cErr").textContent="";dlg.showModal()
 dlg.addEventListener("close",()=>{window.__lenis&&window.__lenis.start()});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("#cbOpen").addEventListener("click",openCart);
+/* ver producto en grande, con su frase */
+const FRASES={
+ "b-clasica":"¡Ajá, la que nunca falla!","b-doble":"Doble carne. Cero excusas.",
+ "p-pulled":"Prohibido comer con elegancia.","p-rancheras":"¡Eche, qué melao tan bueno!",
+ "p-costenas":"Más costeñas que un «ajá».","p-casa":"Aquí manda el sabor.",
+ "t-desmechada":"Métele carne sin miedo.","t-maiz":"Su maicito, ¡claro que sí!",
+ "t-rallado":"Que le caiga la nevada.","t-mozzarella":"Que estire y no suelte.",
+ "t-tocineta":"La tocineta no se niega.","t-pico":"El toque fresco, ¡qué nota!",
+ "t-salchicha":"Ranchera, brava y sabrosa.","t-guacamole":"Más guacamole, no seas tacaño.",
+ "t-pulled":"Jalao, jugoso y sin pena.","t-fundido":"Que chorree, que pa’ eso es.",
+ "t-suero":"Sin suero, ¿pa’ qué?"};
+const pd=$("#prod"),pdImg=$("#pdImg"),pdAdd=$("#prod .add");
+const DESC=Object.fromEntries([...BURGERS,...PAPAS].map(([,d,,id])=>[id,d]));
+let pdCur="";
+function openProd(id){const it=ITEMS[id],top=it.k==="Topping";pdCur=id;
+  $("#pdK").textContent=it.k;$("#pdF").textContent=FRASES[id];$("#pdN").textContent=it.n;
+  $("#pdD").textContent=top?"Súmalo a tu burger o a tus papas.":DESC[id];$("#pdP").textContent=money(it.p);
+  $("#pdM").className="pd-m"+(it.k==="Papas"?" op":top?" tp":"");
+  pdImg.alt=it.n;pdImg.src=id==="b-clasica"&&$("#hd").src?$("#hd").src:IMGS[id];
+  /* foto en mayor resolución: se pide solo al abrir */
+  if(top||id==="b-doble"){const hi=new Image();hi.onload=()=>{if(pdCur===id)pdImg.src=hi.src};hi.src="prod/"+id+".webp"}
+  pdAdd.dataset.id=id;paintAdd(pdAdd);$("#pdGo").hidden=!count();
+  pd.showModal();pd.scrollTop=0;window.__lenis&&window.__lenis.stop()}
+function seeBtn(host,id,chip){const b=document.createElement("button");b.type="button";b.className="see";
+  b.setAttribute("aria-label","Ver "+ITEMS[id].n);if(chip)b.innerHTML='<span aria-hidden="true">VER</span>';
+  b.addEventListener("click",()=>openProd(id));host.append(b)}
+$$("#g-burgers .card,#g-papas .card").forEach((c,i)=>seeBtn(c,[...BURGERS,...PAPAS][i][3],true));
+$$("#g-tops .top").forEach((t,i)=>seeBtn(t,TOPS[i][2],false));
+pd.addEventListener("click",e=>{if(e.target===pd||e.target.closest(".pd-x"))pd.close()});
+pd.addEventListener("close",()=>{if(!dlg.open)window.__lenis&&window.__lenis.start()});
+$("#pdGo").addEventListener("click",()=>{pd.close();openCart()});
+
 $$(".order").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(count())openCart();else{const m=$("#menu");window.__go?window.__go(m.getBoundingClientRect().top+scrollY,1.4):m.scrollIntoView({behavior:"smooth"})}}));
 const dom=()=>$("#eDom").checked;
 const ent=()=>{$("#wDir").hidden=!dom();$("#wSede").hidden=dom();$("#domHint").hidden=!dom();link()};
