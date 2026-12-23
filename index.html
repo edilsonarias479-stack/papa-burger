@@ -894,6 +894,8 @@ html:has(#prod[open]){overflow:hidden}
 .pd-k{margin:0;font:600 13px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,238,220,.6)}
 .pd-f{margin:0 0 8px;font:400 clamp(34px,4.2vw,54px)/1.14 "Kaushan Script",cursive;color:var(--mus);text-shadow:0 4px 0 #8f0c14;transform:rotate(-2.5deg);transform-origin:left center;text-wrap:balance}
 #pdN{margin:0;font:400 clamp(28px,3vw,38px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.pd-f:empty{display:none}
+.pd-f:empty+#pdN{font-size:clamp(34px,4vw,50px)}
 .pd-d{margin:0;font-size:16.5px;line-height:1.55;color:rgba(246,238,220,.78);max-width:40ch}
 .pd-d:empty{display:none}
 .pd-buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
@@ -1049,18 +1051,12 @@ $("#cbOpen").addEventListener("click",openCart);
 const FRASES={
  "b-clasica":"¡Ajá, la que nunca falla!","b-doble":"Doble carne. Cero excusas.",
  "p-pulled":"Prohibido comer con elegancia.","p-rancheras":"¡Erda, mani! Pa’\u00a0matá’ ese\u00a0filo.",
- "p-costenas":"Más costeñas que un «ajá».","p-casa":"Aquí manda el sabor.",
- "t-desmechada":"Métele carne sin miedo.","t-maiz":"Su maicito, ¡claro que sí!",
- "t-rallado":"Que le caiga la nevada.","t-mozzarella":"Que estire y no suelte.",
- "t-tocineta":"La tocineta no se niega.","t-pico":"El toque fresco, ¡qué nota!",
- "t-salchicha":"Ranchera, brava y sabrosa.","t-guacamole":"Más guacamole, no seas tacaño.",
- "t-pulled":"Jalao, jugoso y sin pena.","t-fundido":"Que chorree, que pa’ eso es.",
- "t-suero":"Sin suero, ¿pa’ qué?"};
+ "p-costenas":"Más costeñas que un «ajá».","p-casa":"Aquí manda el sabor."};
 const pd=$("#prod"),pdImg=$("#pdImg"),pdAdd=$("#prod .add");
 const DESC=Object.fromEntries([...BURGERS,...PAPAS].map(([,d,,id])=>[id,d]));
 let pdCur="";
 function openProd(id){const it=ITEMS[id],top=it.k==="Topping";pdCur=id;
-  $("#pdK").textContent=it.k;$("#pdF").textContent=FRASES[id];$("#pdN").textContent=it.n;
+  $("#pdK").textContent=it.k;$("#pdF").textContent=FRASES[id]||"";$("#pdN").textContent=it.n;
   $("#pdD").textContent=top?"Súmalo a tu burger o a tus papas.":DESC[id];$("#pdP").textContent=money(it.p);
   $("#pdM").className="pd-m"+(it.k==="Papas"?" op":top?" tp":"");
   pdImg.alt=it.n;pdImg.src=id==="b-clasica"&&$("#hd").src?$("#hd").src:IMGS[id];
